@@ -1,0 +1,71 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preloader__halftone {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(216,31,38,0.08) 1.2px, transparent 1.2px);
+  background-size: 6px 6px;
+  opacity: 0.7;
+  animation: halftone-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes halftone-pulse {
+  from { opacity: 0.4; }
+  to   { opacity: 0.8; }
+}
+
+.preloader__web {
+  position: absolute;
+  width: min(80vw, 400px);
+  height: min(80vw, 400px);
+  opacity: 0.6;
+}
+
+.preloader__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.preloader__counter {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
+  display: block;
+  line-height: 1;
+  text-shadow: 0 0 60px rgba(216,31,38,0.4);
+}
+
+.preloader__label {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  letter-spacing: var(--tracking-wide);
+  margin-top: var(--space-4);
+}
+
+.preloader__flash {
+  position: absolute;
+  inset: 0;
+  background: var(--brand);
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader__halftone {
+    animation: none;
+  }
+}

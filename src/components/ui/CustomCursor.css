@@ -1,0 +1,60 @@
+/* Hide system cursor on desktop when custom cursor is active */
+@media (pointer: fine) {
+  html:not([data-reduced-motion="true"]) {
+    cursor: none;
+  }
+  html:not([data-reduced-motion="true"]) a,
+  html:not([data-reduced-motion="true"]) button {
+    cursor: none;
+  }
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  background: var(--brand);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(216,31,38,0.5);
+}
+
+.cursor-dot--hover {
+  opacity: 0;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  border: 1.5px solid rgba(216,31,38,0.4);
+  border-radius: 50%;
+  transition: border-color var(--duration-fast) ease,
+              opacity var(--duration-fast) ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring--hover {
+  border-color: var(--brand);
+  background: rgba(216,31,38,0.06);
+}
+
+/* Touch & reduced motion: hide */
+@media (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot, .cursor-ring { display: none; }
+}

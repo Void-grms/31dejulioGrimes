@@ -1,0 +1,27 @@
+.reconnect__content {
+  text-align: center;
+  max-width: 700px;
+  padding: var(--space-24) var(--space-4);
+}
+
+.reconnect__line {
+  font-family: var(--font-body);
+  font-size: clamp(var(--text-lg), 3vw, var(--text-2xl));
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-6);
+  opacity: 0;
+}
+
+.reconnect__line:last-child {
+  margin-bottom: 0;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reconnect__line {
+    opacity: 1 !important;
+  }
+}

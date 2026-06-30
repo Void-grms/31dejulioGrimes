@@ -1,0 +1,130 @@
+/* ============================================================
+   Classic Corner Orb-Webs
+   ============================================================ */
+.corner-web {
+  position: fixed;
+  top: 0;
+  width: 220px;
+  height: 220px;
+  z-index: 60;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  animation: web-appear 1.4s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) 0.2s
+    both;
+}
+
+.corner-web--left {
+  left: 0;
+  transform-origin: top left;
+}
+
+.corner-web--right {
+  right: 0;
+  transform-origin: top right;
+}
+
+@keyframes web-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Silk threads (clean + a touch bolder) ────────────────── */
+.web-threads {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.web-ring {
+  stroke-width: 0.75;
+  opacity: 0.55;
+}
+
+.web-ring--frame {
+  stroke-width: 1.1;
+  opacity: 0.85;
+}
+
+.web-spoke {
+  stroke-width: 0.9;
+  opacity: 0.72;
+}
+
+/* Bold anchor threads tying the hub to the corner */
+.web-anchor {
+  stroke-width: 1.2;
+  opacity: 0.8;
+}
+
+/* Loose dangling strands — a touch of disorder */
+.web-loose {
+  stroke-width: 0.5;
+  opacity: 0.4;
+}
+
+.web-droplet {
+  fill: rgba(255, 255, 255, 0.55);
+  filter: drop-shadow(0 0 1.5px rgba(159, 182, 214, 0.5));
+  opacity: 0.6;
+}
+
+/* ── Resident patrolling spider ───────────────────────────── */
+.web-spider__leg {
+  fill: none;
+  stroke: rgba(216, 31, 38, 0.6);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.web-spider__abdomen,
+.web-spider__head {
+  fill: #16161c;
+  stroke: rgba(216, 31, 38, 0.7);
+  stroke-width: 0.7;
+}
+
+.web-spider__eye {
+  fill: #ff3d45;
+}
+
+/* Subtle leg scuttle while it walks */
+.web-spider__body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spider-scuttle 0.32s ease-in-out infinite;
+}
+
+@keyframes spider-scuttle {
+  0%,
+  100% {
+    transform: translateY(-0.4px) scaleY(1);
+  }
+  50% {
+    transform: translateY(0.4px) scaleY(0.96);
+  }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .corner-web {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner-web {
+    animation: none;
+    opacity: 0.75;
+  }
+  .web-spider__body {
+    animation: none;
+  }
+}

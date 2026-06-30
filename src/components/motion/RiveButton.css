@@ -1,0 +1,49 @@
+.rive-btn-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rive-btn-canvas {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rive-btn {
+  position: relative;
+  z-index: 1;
+  transition: transform var(--duration-fast) var(--ease-spring),
+              box-shadow var(--duration-base) var(--ease-out-soft),
+              background var(--duration-base) ease;
+}
+
+.rive-btn--hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 60px rgba(216,31,38,.55), 0 12px 40px rgba(0,0,0,.5);
+}
+
+.rive-btn--fire {
+  transform: scale(0.95);
+  box-shadow: 0 0 80px rgba(216,31,38,.7), 0 0 120px rgba(216,31,38,.3);
+}
+
+.rive-btn--confirmed {
+  background: var(--accent-web);
+  box-shadow: 0 0 40px rgba(95,168,255,.3);
+  cursor: default;
+}
+
+.rive-btn--confirmed:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rive-btn-canvas {
+    display: none;
+  }
+  .rive-btn {
+    transition: none;
+  }
+}
